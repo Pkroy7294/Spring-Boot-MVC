@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Movie List</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    table {
+        width: 80%;
+        margin: auto;
+        border-collapse: collapse;
+        box-shadow: 0px 0px 10px #bbb;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    /* 🔵 Add Movie Button Style */
+    .add-btn {
+        display: block;
+        width: 160px;
+        margin: 25px auto;
+        padding: 12px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        text-align: center;
+        font-weight: bold;
+        box-shadow: 0px 4px 6px #ccc;
+        transition: 0.3s;
+    }
+
+    .add-btn:hover {
+        background-color: #45a049;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Movie List</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Director</th>
+        <th>Rating</th>
+    </tr>
+
+    <tr th:each="m : ${movies}">
+        <td th:text="${m.id}"></td>
+        <td th:text="${m.title}"></td>
+        <td th:text="${m.director}"></td>
+        <td th:text="${m.rating}"></td>
+    </tr>
+</table>
+
+<!-- 🔵 Stylish Add Movie Button -->
+<a th:href="@{/movie/add}">
+    <button class="add-btn">Add Movie</button>
+</a>
+
+</body>
+</html>
